@@ -1,0 +1,40 @@
+<div class="app-shell">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-main">
+      <a class="brand" routerLink="/dashboard" (click)="closeMenu()">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 16.5V9l3-4h10l3 4v7.5" />
+            <path d="M4 16.5h16M7 12h10M8.5 16.5v2M15.5 16.5v2" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Vehicle Service Centre</strong>
+          <span>Job Card Management System</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <app-global-search />
+        <button class="btn btn-secondary theme-toggle" type="button" aria-label="Toggle color theme" [attr.aria-pressed]="theme() === 'light'" (click)="toggleTheme()">
+          {{ theme() === 'dark' ? 'Light mode' : 'Dark mode' }}
+        </button>
+        <button class="btn btn-secondary menu-toggle" type="button" aria-controls="primary-navigation" [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()">
+          {{ menuOpen() ? 'Close' : 'Menu' }}
+        </button>
+      </div>
+    </div>
+
+    <nav id="primary-navigation" class="nav" [class.is-open]="menuOpen()" aria-label="Main navigation">
+      @for (item of navItems; track item.path) {
+        <a class="nav-link" [routerLink]="item.path" routerLinkActive="is-active" (click)="closeMenu()">{{ item.label }}</a>
+      }
+    </nav>
+  </header>
+
+  <main id="main" class="main">
+    <router-outlet />
+  </main>
+</div>

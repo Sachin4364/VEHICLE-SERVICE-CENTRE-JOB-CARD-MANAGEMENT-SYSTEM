@@ -1,0 +1,21 @@
+{
+  "name": "vehicle-job-card-management",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@11.19.0",
+  "scripts": {
+    "setup": "node dependencies/install.mjs",
+    "db:setup": "node scripts/setup-db.mjs",
+    "db:start": "bash scripts/start-mysql.sh",
+    "db:stop": "bash scripts/stop-mysql.sh",
+    "api": "node scripts/run-api.mjs spring-boot:run",
+    "api:build": "node scripts/run-api.mjs -DskipTests package",
+    "web": "npm --prefix frontend start -- --host 127.0.0.1",
+    "web:build": "npm --prefix frontend run build",
+    "test:api": "node scripts/api-tests.mjs",
+    "test:e2e": "node scripts/evidence/e2e-smoke.mjs",
+    "evidence:newman": "node scripts/evidence/run-newman.mjs",
+    "evidence:pages": "bash -c '. scripts/env.sh && node scripts/evidence/generate-evidence-pages.mjs'",
+    "evidence:screenshots": "node scripts/evidence/screenshots.mjs"
+  }
+}
